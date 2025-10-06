@@ -1,18 +1,13 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:to_do_list_frontend/main.dart';
 
 void main() {
-  testWidgets('App generation message displayed', (WidgetTester tester) async {
-    await tester.pumpWidget(const MyApp());
+  testWidgets('App loads without crashing and shows To-Do title',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(const ToDoApp());
+    await tester.pumpAndSettle();
 
-    expect(find.text('to_do_list_frontend App is being generated...'), findsOneWidget);
-    expect(find.byType(CircularProgressIndicator), findsOneWidget);
-  });
-
-  testWidgets('App bar has correct title', (WidgetTester tester) async {
-    await tester.pumpWidget(const MyApp());
-
-    expect(find.text('to_do_list_frontend'), findsOneWidget);
+    // Validate app exists by ensuring a MaterialApp is built and title "To-Do" appears on HomePage AppBar.
+    expect(find.text('To-Do'), findsWidgets);
   });
 }
